@@ -1,11 +1,15 @@
-# Ansible Playground Notes
+# ansible-playground
 
-This repo is a small Ansible lab to install Docker on hosts in the `vm` group.
+A small Ansible lab that installs and enables Docker on a group of VMs (Debian/Ubuntu or RHEL family), with SSH and sudo passwords kept in an encrypted Ansible Vault file.
+
+```bash
+ansible-playbook install_docker.yml --ask-vault-pass
+```
 
 ## Current repository structure
 
 ```text
-ansible_playground/
+ansible-playground/
 ├── .gitignore
 ├── .vault_pass                 # local vault password file (ignored by git)
 ├── README.md
@@ -32,7 +36,7 @@ ansible_playground/
 
 ```ini
 [vm]
-vm1 ansible_host=192.168.1.14 ansible_user=mio
+vm1 ansible_host=192.0.2.10 ansible_user=ubuntu   # replace with your VM
 ```
 
 2. Add/edit secrets in vault:
